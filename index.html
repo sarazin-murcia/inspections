@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Murcia Residences" />
+  <meta name="apple-mobile-web-app-title" content="Murcia" />
+  <meta name="theme-color" content="#00645F" />
   <title>Murcia Residences — Cultivated Living &amp; Pre-Settlement Portal</title>
+
+  <!-- Murcia 'M' + Brand Colour Tile Smartphone Shortcut Icon -->
+  <!-- Upload murcia-icon-small.png alongside index.html in GitHub so iOS Safari loads it over direct HTTPS -->
+  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="murcia-icon-small.png?v=2" />
+  <link id="faviconLink" rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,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" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -41,7 +48,7 @@
       font-feature-settings: "liga" 1;
     }
 
-    /* Sticky Brand Header (Respects 141px digital min-width & M-height clear space) */
+    /* Sticky Brand Header */
     header {
       background: var(--murcia-green);
       color: #ffffff;
@@ -111,6 +118,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      text-decoration: none;
       transition: background 0.15s ease;
     }
     .btn:active { background: var(--murcia-green-dark); }
@@ -286,8 +294,8 @@
     }
     .plan-viewport {
       width: 100%;
-      height: 400px;
-      background: #F3ECE7;
+      height: 440px;
+      background: #FFFFFF;
       border: 1.5px dashed var(--murcia-green);
       border-radius: 10px;
       overflow: hidden;
@@ -316,6 +324,20 @@
       display: block;
       user-select: none;
       -webkit-user-drag: none;
+    }
+    .plan-loading {
+      position: absolute;
+      inset: 0;
+      background: rgba(252, 249, 247, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--murcia-green);
+      z-index: 5;
     }
     .plan-pin {
       position: absolute;
@@ -491,7 +513,7 @@
     </div>
 
     <div class="filter-bar">
-      <input type="text" id="searchInput" placeholder="Search Lot (e.g. 502), Level, or Purchaser..." oninput="renderUnitList()" />
+      <input type="text" id="searchInput" placeholder="Search Lot (e.g. 502), Type 06, Level, or Purchaser..." oninput="renderUnitList()" />
       <select id="statusFilter" onchange="renderUnitList()">
         <option value="ALL">All Units</option>
         <option value="SOLD">Sold Only</option>
@@ -512,7 +534,7 @@
         <div>
           <span class="eyebrow">Pre-Settlement Walkthrough</span>
           <h2 id="uTitle" style="font-size:26px;margin-bottom:4px;">Lot 301</h2>
-          <div id="uSubtitle" style="font-size:13px;color:var(--murcia-muted);">Level 3 &bull; TYPE A &bull; 1 BED, 1 BATH</div>
+          <div id="uSubtitle" style="font-size:13px;color:var(--murcia-muted);">Level 3 &bull; TYPE A (Type 01) &bull; 1 BED, 1 BATH</div>
         </div>
         <span id="uStatusBadge" class="badge badge-clasico">SOLD</span>
       </div>
@@ -534,7 +556,7 @@
         </div>
 
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-          <a id="btnViewPlanDoc" href="#" target="_blank" class="btn btn-sm btn-secondary hidden">Open Contract Plan</a>
+          <a id="btnViewPlanDoc" href="#" target="_blank" class="btn btn-sm btn-secondary hidden">Open Floor Plan PDF</a>
           <a id="btnViewInclusionsDoc" href="#" target="_blank" class="btn btn-sm btn-secondary hidden">Open Inclusions Schedule</a>
         </div>
       </div>
@@ -572,7 +594,7 @@
 
     <!-- Interactive Floor Plan Pin-Dropper -->
     <div class="card">
-      <span class="eyebrow">Architectural Plan Mark-Up</span>
+      <span class="eyebrow" id="planEyebrow">Architectural Plan Mark-Up</span>
       <h2>2. Digital Floor Plan &amp; Defect Pin-Dropper</h2>
       <div class="plan-toolbar">
         <button id="btnTogglePinMode" class="btn btn-sm btn-danger" onclick="togglePinMode()">+ Drop Defect Pin</button>
@@ -587,6 +609,7 @@
       </p>
 
       <div id="planViewport" class="plan-viewport">
+        <div id="planLoading" class="plan-loading hidden">Loading Floor Plan...</div>
         <div id="planStage" class="plan-stage">
           <img id="planImage" src="" alt="Apartment Floor Plan" />
           <div id="pinsLayer" style="position:absolute;inset:0;pointer-events:none;"></div>
@@ -666,10 +689,76 @@
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbxwGALuyeu7lkBk2MWH7olrnpCDQ6cPXMM0m-3rbhnig-FNmEh9Ny05HIK6AgFyObCK/exec';
 
+  // Cross-walk between Master Sheet Letter Types (TYPE A..V) and Contract/Marketing Residence Types (Type 01..17 / Penthouse)
+  const MATRIX_TO_RESIDENCE_TYPE = {
+    'TYPE A': 'Type 01',
+    'TYPE B': 'Type 02',
+    'TYPE C': 'Type 03',
+    'TYPE D': 'Type 04',
+    'TYPE E': 'Type 05',
+    'TYPE F': 'Type 06',
+    'TYPE G': 'Type 07',
+    'TYPE H': 'Type 08',
+    'TYPE I': 'Type 09',
+    'TYPE J': 'Type 10',
+    'TYPE K': 'Type 11',
+    'TYPE L': 'Type 12',
+    'TYPE M': 'Type 15',
+    'TYPE N': 'Type 13B',
+    'TYPE O': 'Type 13',
+    'TYPE P': 'Type 14',
+    'TYPE Q': 'Type 17',
+    'TYPE T': 'Type 15B',
+    'TYPE U': 'Type 06B',
+    'TYPE V': 'Penthouse'
+  };
+
+  // Direct mapping to the 36 Floor Plan PDFs inside Sarazin > MURCIA > Murcia Floor Plans (1cNJiflKcudrrGvTbycr9hA3tnn8uxmwl)
+  // Used automatically whenever Column N ('Contract Floor Plan') is empty; Column N links always take priority.
+  const BUILTIN_FLOORPLAN_RULES = [
+    { matrixType: 'TYPE A', minLvl: 3,  maxLvl: 12, fileId: '1riw91_lZkVNj-vX46Jk-Zn38uX4X3s0x', label: 'Type 01 (Level 3-12)' },
+    { matrixType: 'TYPE B', minLvl: 3,  maxLvl: 20, fileId: '16ptUNiRPSLKs8l7cTI0T3g3xOjsCWGes', label: 'Type 02 (Level 3-20)' },
+    { matrixType: 'TYPE C', minLvl: 3,  maxLvl: 3,  fileId: '1zB79PkFNEwn4fHf1S7clORhfCx_Zjz0H', label: 'Type 03 (Level 3)' },
+    { matrixType: 'TYPE C', minLvl: 4,  maxLvl: 4,  fileId: '1SfiAvy3HXjyz_rXys6yIpjceVpoyEmBH', label: 'Type 03 (Level 4)' },
+    { matrixType: 'TYPE C', minLvl: 5,  maxLvl: 7,  fileId: '19rGQNOeOEdU9F_hDT9wcl9aBABhTYIuh', label: 'Type 03 (Level 5-7)' },
+    { matrixType: 'TYPE C', minLvl: 8,  maxLvl: 20, fileId: '1fDkB8gl6g7YmQNg10VBwIOMRRHENS7Q1', label: 'Type 03 (Level 8-20)' },
+    { matrixType: 'TYPE D', minLvl: 3,  maxLvl: 3,  fileId: '1HRnxIdTTTz6Q9nGfcCUsI1J2MbKNHUJY', label: 'Type 04 (Level 3)' },
+    { matrixType: 'TYPE D', minLvl: 4,  maxLvl: 4,  fileId: '12_zgvSTbM0ABQZQNTSRfCDkAyngLFQI5', label: 'Type 04 (Level 4)' },
+    { matrixType: 'TYPE D', minLvl: 5,  maxLvl: 7,  fileId: '15nwkFmSTlsqG2YHxKLsWBIVs7SPMrbd5', label: 'Type 04 (Level 5-7)' },
+    { matrixType: 'TYPE D', minLvl: 8,  maxLvl: 20, fileId: '1N0kJyfeoSZXWsSDTGp0RmTJXsXVWGmPo', label: 'Type 04 (Level 8-20)' },
+    { matrixType: 'TYPE E', minLvl: 3,  maxLvl: 3,  fileId: '16V3cCf4QPikPaNcFhkz0Usq4kacyrp_6', label: 'Type 05 (Level 3)' },
+    { matrixType: 'TYPE E', minLvl: 4,  maxLvl: 4,  fileId: '1mZrEIJnsfyBPCtheCoP-5ykzfn2FRH6F', label: 'Type 05 (Level 4)' },
+    { matrixType: 'TYPE E', minLvl: 5,  maxLvl: 20, fileId: '1AbK_GHoUki7GbIhX84wMCCNGixUEJH3E', label: 'Type 05 (Level 5-20)' },
+    { matrixType: 'TYPE F', minLvl: 3,  maxLvl: 3,  fileId: '1z6rCQG4zkISB5CXRt7ix9aNbX6S9O7uF', label: 'Type 06 (Level 3)' },
+    { matrixType: 'TYPE F', minLvl: 4,  maxLvl: 4,  fileId: '18FzwPRQioC3M6IXrZOoNGz0zG8j9Doj4', label: 'Type 06 (Level 4)' },
+    { matrixType: 'TYPE F', minLvl: 5,  maxLvl: 23, fileId: '1Xc1t_jW4mmZHWwG0sk6GLdWqjInnRJ8z', label: 'Type 06 (Level 5-23)' },
+    { matrixType: 'TYPE G', minLvl: 3,  maxLvl: 3,  fileId: '1RI2QKePF5UQF0ZozhbmJpOXO7SOxCAbL', label: 'Type 07 (Level 3)' },
+    { matrixType: 'TYPE G', minLvl: 4,  maxLvl: 4,  fileId: '14BrCKqU2gb6YXEDe2WTb1_H3TCAiQF5i', label: 'Type 07 (Level 4)' },
+    { matrixType: 'TYPE G', minLvl: 5,  maxLvl: 15, fileId: '1EHR2I97wfE97Dq3tNLjNjjHci6GgAisO', label: 'Type 07 (Level 5-15)' },
+    { matrixType: 'TYPE G', minLvl: 16, maxLvl: 29, fileId: '1ciD1sYExPuJC4jNCOJgMNBYYRnT43tdy', label: 'Type 07 (Level 16-29)' },
+    { matrixType: 'TYPE H', minLvl: 3,  maxLvl: 3,  fileId: '1zQ3mSDmniOAMfJiegrbU6r275aKyr88y', label: 'Type 08 (Level 3)' },
+    { matrixType: 'TYPE H', minLvl: 4,  maxLvl: 4,  fileId: '1m-OMvm4OguLSo7fEO8m433YaHKfiry8z', label: 'Type 08 (Level 4)' },
+    { matrixType: 'TYPE H', minLvl: 5,  maxLvl: 15, fileId: '1CnYtRw-e1mMATOY4t-DKvXjO1zQu0FiU', label: 'Type 08 (Level 5-15)' },
+    { matrixType: 'TYPE H', minLvl: 16, maxLvl: 28, fileId: '1lDOh91M_-9xW9S6YVozLpf_ZEiWQvh4A', label: 'Type 08 (Level 16-28)' },
+    { matrixType: 'TYPE I', minLvl: 3,  maxLvl: 3,  fileId: '1368eCVLPJehBebJZNfXCpzZ2wlLovUga', label: 'Type 09 (Level 3)' },
+    { matrixType: 'TYPE I', minLvl: 4,  maxLvl: 4,  fileId: '18bwaIuO5ZOqBy2NeIi8yqDxCJ8hppC2N', label: 'Type 09 (Level 4)' },
+    { matrixType: 'TYPE I', minLvl: 5,  maxLvl: 15, fileId: '1umGAd0LuCV58-u__vkLeTGDHetjDEhrz', label: 'Type 09 (Level 5-15)' },
+    { matrixType: 'TYPE J', minLvl: 3,  maxLvl: 3,  fileId: '1ZfMZ1TnI0MKU93Dq3F26rjv-jsWA6ddV', label: 'Type 10 (Level 3)' },
+    { matrixType: 'TYPE J', minLvl: 4,  maxLvl: 4,  fileId: '1A7bgKFetLsvhhyRNwb7pyZXChMLv8Hmq', label: 'Type 10 (Level 4)' },
+    { matrixType: 'TYPE J', minLvl: 5,  maxLvl: 15, fileId: '1HA6F2eB7_o4JLvvqPmrqPzs8f46D2WGM', label: 'Type 10 (Level 5-15)' },
+    { matrixType: 'TYPE K', minLvl: 3,  maxLvl: 3,  fileId: '1azv1bk1ZBLWOKV7-AwpeXMDRSn5_3V_s', label: 'Type 11 (Level 3)' },
+    { matrixType: 'TYPE K', minLvl: 4,  maxLvl: 4,  fileId: '1-px6uWFk5FJp3tMFmvcBoATAZaFW95ER', label: 'Type 11 (Level 4)' },
+    { matrixType: 'TYPE K', minLvl: 5,  maxLvl: 15, fileId: '1gjlqomp1BNVYKzb5qli77vtyouHx5OpJ', label: 'Type 11 (Level 5-15)' },
+    { matrixType: 'TYPE L', minLvl: 3,  maxLvl: 12, fileId: '1vT9tvecLi41rjcKx7p4n6JWNa1jF3D0i', label: 'Type 12 (Level 3-12)' },
+    { matrixType: 'TYPE M', minLvl: 13, maxLvl: 23, fileId: '1MXw0N_LO_KEwtVQ5x036c3Qrqi-NdfIV', label: 'Type 15 (Level 13-23)' },
+    { matrixType: 'TYPE O', minLvl: 17, maxLvl: 23, fileId: '16MXwTIo7--Rvvf4uXo-gVlt_R9qYXxJK', label: 'Type 13 (Level 17-23)' }
+  ];
+
   let STATE = {
     user: null,
     units: [],
     defectsByLot: {},
+    planCache: {},
     trades: ['Tiling', 'Plumbing', 'Electrical', 'Paint', 'Flooring', 'Caulking', 'Joinery', 'Carpentry/Drywalls'],
     bookingLink: 'https://calendar.app.google/TqgH1XL6NdbiNP6L8',
     currentUnit: null,
@@ -683,6 +772,7 @@
   };
 
   window.addEventListener('DOMContentLoaded', () => {
+    registerWebManifest();
     const savedEmail = localStorage.getItem('murcia_staff_email');
     if (savedEmail) {
       document.getElementById('loginEmail').value = savedEmail;
@@ -691,6 +781,57 @@
     initSignaturePad();
     initPlanGestures();
   });
+
+  // Optionally refreshes the embedded icon from Sarazin > MURCIA > Marketing (murcia-icon-small.png) if updated in Drive
+  async function syncDriveMarketingIcon() {
+    try {
+      const res = await fetch(`${API_URL}?action=icon`);
+      const data = await res.json();
+      if (data.ok && data.dataUrl) {
+        document.getElementById('appleTouchIconLink').setAttribute('href', data.dataUrl);
+        document.getElementById('faviconLink').setAttribute('href', data.dataUrl);
+        registerWebManifest(data.dataUrl);
+      }
+    } catch (e) {}
+  }
+
+  function registerWebManifest(overrideIconHref) {
+    try {
+      const iconHref = overrideIconHref || document.getElementById('appleTouchIconLink').getAttribute('href');
+      const manifest = {
+        name: 'Murcia Residences Inspection Portal',
+        short_name: 'Murcia',
+        start_url: location.href,
+        display: 'standalone',
+        background_color: '#00645F',
+        theme_color: '#00645F',
+        icons: [{ src: iconHref, sizes: '180x180', type: 'image/png', purpose: 'any' }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      let link = document.getElementById('dynamicManifestLink');
+      if (!link) {
+        link = document.createElement('link');
+        link.id = 'dynamicManifestLink';
+        link.rel = 'manifest';
+        document.head.appendChild(link);
+      }
+      link.href = URL.createObjectURL(blob);
+    } catch (e) {}
+  }
+
+  function formatDualUnitType(rawType) {
+    const key = String(rawType || '').trim().toUpperCase();
+    const resType = MATRIX_TO_RESIDENCE_TYPE[key];
+    if (!resType) return rawType || '';
+    return `${rawType} (${resType})`;
+  }
+
+  function resolveBuiltinPlanForUnit(unit) {
+    const mType = String(unit['Type'] || '').trim().toUpperCase();
+    const lvl = Number(unit['Level']);
+    const hit = BUILTIN_FLOORPLAN_RULES.find(r => r.matrixType === mType && lvl >= r.minLvl && lvl <= r.maxLvl);
+    return hit ? `https://drive.google.com/file/d/${hit.fileId}/view` : '';
+  }
 
   function showToast(msg, duration = 3200) {
     const t = document.getElementById('toast');
@@ -769,12 +910,13 @@
       const lot = String(u['Lot'] || '').toLowerCase();
       const lvl = String(u['Level'] || '').toLowerCase();
       const buyer = String(u['Purchaser Name(s)'] || '').toLowerCase();
+      const dualType = formatDualUnitType(u['Type']).toLowerCase();
       const status = String(u['Sale Statusd'] || '').toUpperCase();
       const booked = String(u['Pre-settlement Booking (Date / Time)'] || '').trim();
       const done = String(u['Pre-settlement Completed (Date / Time)'] || '').trim();
       const hasVar = String(u['Variation (Y/N)'] || '').toUpperCase() === 'Y';
 
-      if (q && !lot.includes(q) && !lvl.includes(q) && !buyer.includes(q)) return false;
+      if (q && !lot.includes(q) && !lvl.includes(q) && !buyer.includes(q) && !dualType.includes(q)) return false;
       if (filter === 'SOLD' && !status.startsWith('SOLD')) return false;
       if (filter === 'BOOKED' && !booked) return false;
       if (filter === 'COMPLETED' && !done) return false;
@@ -796,12 +938,13 @@
       const booked = String(u['Pre-settlement Booking (Date / Time)'] || '').trim();
       const hasVar = String(u['Variation (Y/N)'] || '').toUpperCase() === 'Y';
       const hasCurtains = /curtain/i.test(String(u['Variation Description'] || ''));
+      const dualType = formatDualUnitType(u['Type']);
 
       return `
         <div class="unit-item" onclick="openUnit('${lot.replace(/'/g, "\\'")}')">
           <div>
             <div style="font-family:var(--font-serif);font-size:20px;font-weight:600;color:var(--murcia-green);">
-              Lot ${lot} <span style="font-family:var(--font-sans);font-size:12px;font-weight:500;color:var(--murcia-muted);">&bull; Level ${u['Level']} &bull; ${u['Type']}</span>
+              Lot ${lot} <span style="font-family:var(--font-sans);font-size:12px;font-weight:500;color:var(--murcia-muted);">&bull; Level ${u['Level']} &bull; ${dualType}</span>
             </div>
             <div style="font-size:13px;color:var(--murcia-muted);margin-top:2px;">
               ${u['Make-up']} ${u['Purchaser Name(s)'] ? '&bull; <strong>' + u['Purchaser Name(s)'] + '</strong>' : ''}
@@ -835,19 +978,23 @@
     document.getElementById('btnBack').classList.remove('hidden');
     window.scrollTo(0, 0);
 
+    const dualType = formatDualUnitType(unit['Type']);
     document.getElementById('uTitle').textContent = `Lot ${unit['Lot']}`;
-    document.getElementById('uSubtitle').textContent = `Level ${unit['Level']} • ${unit['Type']} • ${unit['Make-up']}`;
+    document.getElementById('uSubtitle').textContent = `Level ${unit['Level']} • ${dualType} • ${unit['Make-up']}`;
     document.getElementById('uStatusBadge').textContent = unit['Sale Statusd'] || '';
     document.getElementById('uPurchaser').textContent = unit['Purchaser Name(s)'] || 'Not recorded';
     document.getElementById('uContact').textContent = `${unit['Purchaser Phone'] || '-'} | ${unit['Purchaser Email'] || '-'}`;
     document.getElementById('uBooking').textContent = unit['Pre-settlement Booking (Date / Time)'] || 'Unscheduled';
+    document.getElementById('planEyebrow').textContent = `Architectural Plan Mark-Up • ${dualType}`;
 
-    const planLink = String(unit['Contract Floor Plan'] || '').trim();
+    // Use Column N ('Contract Floor Plan') if populated, otherwise resolve automatically from Murcia Floor Plans Drive folder map
+    const sheetPlanLink = String(unit['Contract Floor Plan'] || '').trim();
+    const effectivePlanLink = sheetPlanLink || resolveBuiltinPlanForUnit(unit);
     const incLink = String(unit['Contract Inclusions List'] || '').trim();
     const btnPlan = document.getElementById('btnViewPlanDoc');
     const btnInc = document.getElementById('btnViewInclusionsDoc');
 
-    if (planLink) { btnPlan.href = planLink; btnPlan.classList.remove('hidden'); }
+    if (effectivePlanLink) { btnPlan.href = effectivePlanLink; btnPlan.classList.remove('hidden'); }
     else { btnPlan.classList.add('hidden'); }
 
     if (incLink) { btnInc.href = incLink; btnInc.classList.remove('hidden'); }
@@ -872,21 +1019,13 @@
       curtainsRow.classList.add('hidden');
     }
 
-    const imgEl = document.getElementById('planImage');
-    imgEl.src = resolveFloorPlanImageUrl(planLink, unit['Lot'], unit['Type']);
+    loadUnitFloorPlan(effectivePlanLink, unit['Lot'], dualType);
     resetPlanView();
     clearSignature();
     renderUnitDefects();
   }
 
-  function resolveFloorPlanImageUrl(rawUrl, lot, unitType) {
-    if (rawUrl) {
-      const driveMatch = rawUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || rawUrl.match(/id=([a-zA-Z0-9_-]+)/);
-      if (driveMatch) {
-        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1600`;
-      }
-      if (rawUrl.match(/\.(png|jpg|jpeg|webp|svg)/i)) return rawUrl;
-    }
+  function buildFallbackPlanSvg(lot, dualType) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
       <rect width="800" height="600" fill="#FCF9F7"/>
       <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#EBDAD0" stroke-width="1"/></pattern></defs>
@@ -894,10 +1033,61 @@
       <rect x="60" y="60" width="680" height="480" fill="none" stroke="#00645F" stroke-width="4"/>
       <line x1="380" y1="60" x2="380" y2="340" stroke="#00645F" stroke-width="3"/>
       <line x1="60" y1="340" x2="520" y2="340" stroke="#00645F" stroke-width="3"/>
-      <text x="400" y="285" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#00645F" text-anchor="middle">MURCIA — LOT ${lot} (${unitType})</text>
-      <text x="400" y="318" font-family="sans-serif" font-size="13" fill="#5A6B69" text-anchor="middle">Tap "+ Drop Defect Pin" above and tap anywhere to mark defect location</text>
+      <text x="400" y="280" font-family="Georgia, serif" font-size="23" font-weight="bold" fill="#00645F" text-anchor="middle">MURCIA — LOT ${lot} • ${dualType}</text>
+      <text x="400" y="314" font-family="sans-serif" font-size="13" fill="#5A6B69" text-anchor="middle">Tap "+ Drop Defect Pin" above and tap anywhere to mark defect location</text>
     </svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  async function loadUnitFloorPlan(rawUrl, lot, dualType) {
+    const imgEl = document.getElementById('planImage');
+    const loader = document.getElementById('planLoading');
+    imgEl.onerror = null;
+    imgEl.onload = null;
+
+    if (!rawUrl) {
+      loader.classList.add('hidden');
+      imgEl.src = buildFallbackPlanSvg(lot, dualType);
+      return;
+    }
+
+    const driveMatch = rawUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || rawUrl.match(/id=([a-zA-Z0-9_-]+)/);
+    if (!driveMatch) {
+      loader.classList.add('hidden');
+      imgEl.onerror = () => { imgEl.src = buildFallbackPlanSvg(lot, dualType); };
+      imgEl.src = rawUrl;
+      return;
+    }
+
+    const fileId = driveMatch[1];
+    if (STATE.planCache[fileId]) {
+      loader.classList.add('hidden');
+      imgEl.src = STATE.planCache[fileId];
+      return;
+    }
+
+    loader.classList.remove('hidden');
+
+    // Stage 1: Fetch via Apps Script Drive API v3 server-side rasterizer (works on MS 365 iOS Safari without Google login cookies)
+    try {
+      const res = await fetch(`${API_URL}?action=floorplan&email=${encodeURIComponent(STATE.user.email)}&fileId=${encodeURIComponent(fileId)}`);
+      const data = await res.json();
+      if (data.ok && data.dataUrl) {
+        STATE.planCache[fileId] = data.dataUrl;
+        imgEl.onload = () => loader.classList.add('hidden');
+        imgEl.src = data.dataUrl;
+        return;
+      }
+    } catch (e) {}
+
+    // Stage 2: Direct Drive thumbnail fallback (works if folder is shared 'Anyone with link' and Code.gs hasn't been redeployed yet)
+    imgEl.onload = () => loader.classList.add('hidden');
+    imgEl.onerror = () => {
+      imgEl.onerror = null;
+      loader.classList.add('hidden');
+      imgEl.src = buildFallbackPlanSvg(lot, dualType);
+    };
+    imgEl.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1800`;
   }
 
   /* FLOOR PLAN ZOOM, PAN & PIN-DROPPING */
