@@ -366,6 +366,10 @@
         <input type="checkbox" id="chkUpgrades" />
         <span><strong>Upgrades, Appliances &amp; Variations Verified:</strong> Confirmed all contracted upgrades and variations are installed per plan.</span>
       </label>
+      <label class="check-row hidden" id="chkCurtainsRow" style="background:#fef3c7;border-color:#fcd34d;">
+        <input type="checkbox" id="chkCurtains" />
+        <span><strong>Contracted Curtains Installed:</strong> Confirmed curtains are installed across all external windows and sliding doors per contract special condition.</span>
+      </label>
     </div>
 
     <!-- Interactive Floor Plan Pin-Dropper -->
@@ -557,7 +561,7 @@
       const hasVar = String(u['Variation (Y/N)'] || '').toUpperCase() === 'Y';
 
       if (q && !lot.includes(q) && !lvl.includes(q) && !buyer.includes(q)) return false;
-      if (filter === 'SOLD' && status !== 'SOLD') return false;
+      if (filter === 'SOLD' && !status.startsWith('SOLD')) return false;
       if (filter === 'BOOKED' && !booked) return false;
       if (filter === 'COMPLETED' && !done) return false;
       if (filter === 'VARIATION' && !hasVar) return false;
@@ -577,6 +581,7 @@
       const done = String(u['Pre-settlement Completed (Date / Time)'] || '').trim();
       const booked = String(u['Pre-settlement Booking (Date / Time)'] || '').trim();
       const hasVar = String(u['Variation (Y/N)'] || '').toUpperCase() === 'Y';
+      const hasCurtains = /curtain/i.test(String(u['Variation Description'] || ''));
 
       return `
         <div class="unit-item" onclick="openUnit('${lot.replace(/'/g, "\\'")}')">
@@ -590,6 +595,7 @@
             <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;">
               <span class="badge ${schemeClass}">${scheme}</span>
               ${hasVar ? '<span class="badge badge-var">Variation</span>' : ''}
+              ${hasCurtains ? '<span class="badge" style="background:#fce7f3;color:#9d174d;">Curtains</span>' : ''}
               ${booked ? `<span class="badge badge-booked">Booked: ${booked}</span>` : ''}
               ${done ? '<span class="badge badge-done">Signed Off</span>' : ''}
             </div>
@@ -643,6 +649,16 @@
 
     document.getElementById('chkColour').checked = false;
     document.getElementById('chkUpgrades').checked = false;
+
+    const needsCurtains = /curtain/i.test(String(unit['Variation Description'] || ''));
+    const curtainsRow = document.getElementById('chkCurtainsRow');
+    const curtainsChk = document.getElementById('chkCurtains');
+    curtainsChk.checked = false;
+    if (needsCurtains) {
+      curtainsRow.classList.remove('hidden');
+    } else {
+      curtainsRow.classList.add('hidden');
+    }
 
     // Load Floor Plan Image (supports Google Drive file links or direct PNG/JPG URLs)
     const imgEl = document.getElementById('planImage');
@@ -937,8 +953,11 @@
   async function submitSignOff() {
     const chk1 = document.getElementById('chkColour').checked;
     const chk2 = document.getElementById('chkUpgrades').checked;
-    if (!chk1 || !chk2) {
-      alert('Please tick both verification checkboxes for Colour Scheme and Upgrades/Variations before signing off.');
+    const needsCurtains = !document.getElementById('chkCurtainsRow').classList.contains('hidden');
+    const chk3 = document.getElementById('chkCurtains').checked;
+
+    if (!chk1 || !chk2 || (needsCurtains && !chk3)) {
+      alert('Please tick all required verification checkboxes (including Contracted Curtains where applicable) before signing off.');
       return;
     }
     if (!sigHasStrokes) {
@@ -961,6 +980,7 @@
       purchaserName: STATE.currentUnit['Purchaser Name(s)'] || '',
       purchaserEmail: STATE.currentUnit['Purchaser Email'] || '',
       selectionsConfirmed: true,
+      curtainsConfirmed: needsCurtains ? 'YES — Installed & Verified' : 'N/A',
       signatureBase64: sigBase64
     };
 
