@@ -5,129 +5,275 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Murcia Inspect" />
-  <title>Murcia — Pre-Settlement & Defect Inspection</title>
+  <meta name="apple-mobile-web-app-title" content="Murcia Residences" />
+  <title>Murcia Residences — Cultivated Living &amp; Pre-Settlement Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #14284b;
-      --accent: #b8860b;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #dc2626;
-      --success: #16a34a;
+      /* Murcia Residences Brand Guidelines (SIL0070 v1.1) */
+      --murcia-green: #00645F;       /* Pantone 329 C | R0 G100 B95 */
+      --murcia-green-dark: #004B47;
+      --murcia-cream: #EBDAD0;       /* Pantone 7590C 50% Tint | R235 G218 B208 */
+      --murcia-cream-light: #F7EFEA;
+      --murcia-surface: #FCF9F7;
+      --murcia-terracotta: #C86E50;  /* Pantone 7618 C | R200 G110 B80 */
+      --murcia-terracotta-dark: #A8553A;
+      --murcia-ink: #1B2A29;
+      --murcia-muted: #5A6B69;
+      --murcia-border: #D9C5B8;
+      --murcia-success: #1E6B52;
+
+      --font-serif: "Orelo Standard", "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Sweet Sans Pro", "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: env(safe-area-inset-bottom, 24px);
+      font-family: var(--font-sans);
+      background-color: var(--murcia-cream);
+      background-image: radial-gradient(rgba(0, 100, 95, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--murcia-ink);
+      padding-bottom: env(safe-area-inset-bottom, 28px);
+      font-feature-settings: "liga" 1;
     }
+
+    /* Sticky Brand Header (Respects 141px digital min-width & M-height clear space) */
     header {
-      background: var(--primary);
-      color: #fff;
-      padding: calc(env(safe-area-inset-top, 14px) + 10px) 16px 14px;
+      background: var(--murcia-green);
+      color: #ffffff;
+      padding: calc(env(safe-area-inset-top, 14px) + 12px) 18px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      box-shadow: 0 3px 14px rgba(0, 45, 42, 0.22);
+      border-bottom: 2px solid var(--murcia-terracotta);
     }
-    header h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: 0.4px; }
-    header .sub { font-size: 11px; opacity: 0.8; display: block; margin-top: 2px; }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 141px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      color: var(--murcia-cream);
+      flex-shrink: 0;
+    }
+    .brand-wordmark {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      line-height: 1;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .brand-residences {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      color: var(--murcia-cream);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    header .sub {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(235, 218, 208, 0.88);
+      display: block;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Buttons */
     .btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-size: 15px;
+      background: var(--murcia-green);
+      color: #ffffff;
+      border: 1px solid var(--murcia-green);
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-family: var(--font-sans);
+      font-size: 13px;
       font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: background 0.15s ease;
     }
+    .btn:active { background: var(--murcia-green-dark); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-secondary { background: #e2e8f0; color: var(--text); }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 8px; }
-    .container { max-width: 900px; margin: 0 auto; padding: 14px; }
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    .btn-secondary {
+      background: var(--murcia-cream-light);
+      color: var(--murcia-green);
+      border: 1px solid var(--murcia-border);
     }
-    .card h2 { margin: 0 0 10px; font-size: 16px; color: var(--primary); }
+    .btn-header {
+      background: rgba(235, 218, 208, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(235, 218, 208, 0.35);
+    }
+    .btn-accent {
+      background: var(--murcia-terracotta);
+      border-color: var(--murcia-terracotta);
+      color: #ffffff;
+    }
+    .btn-accent:active { background: var(--murcia-terracotta-dark); }
+    .btn-danger {
+      background: var(--murcia-terracotta);
+      border-color: var(--murcia-terracotta);
+      color: #ffffff;
+    }
+    .btn-success {
+      background: var(--murcia-green);
+      border-color: var(--murcia-green);
+      color: #ffffff;
+    }
+    .btn-sm { padding: 8px 12px; font-size: 11px; border-radius: 6px; }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--murcia-surface);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--murcia-border);
+      box-shadow: 0 2px 10px rgba(27, 42, 41, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--murcia-green);
+      letter-spacing: 0.02em;
+      hyphens: none;
+    }
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--murcia-terracotta);
+      margin-bottom: 4px;
+      display: block;
+    }
     .hidden { display: none !important; }
+
     input[type="text"], input[type="email"], select, textarea {
       width: 100%;
       padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 16px;
-      background: #fff;
-      color: var(--text);
+      border: 1px solid var(--murcia-border);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      background: #ffffff;
+      color: var(--murcia-ink);
     }
-    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--murcia-green);
+      box-shadow: 0 0 0 2px rgba(0, 100, 95, 0.14);
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--murcia-muted);
+      margin-bottom: 6px;
+    }
 
     /* Unit List */
-    .filter-bar { display: grid; grid-template-columns: 1fr 130px; gap: 8px; margin-bottom: 12px; }
+    .filter-bar { display: grid; grid-template-columns: 1fr 145px; gap: 8px; margin-bottom: 14px; }
     .unit-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      background: var(--murcia-surface);
+      border: 1px solid var(--murcia-border);
+      border-radius: 10px;
+      padding: 15px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
     }
-    .unit-item:active { background: #f8fafc; }
+    .unit-item:active { background: var(--murcia-cream-light); border-color: var(--murcia-green); }
     .badge {
       display: inline-block;
       padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    .badge-clasico { background: #e2e8f0; color: #334155; }
-    .badge-terracotta { background: #ffedd5; color: #9a3412; }
-    .badge-cielo { background: #dbeafe; color: #1e40af; }
-    .badge-var { background: #fef3c7; color: #92400e; }
-    .badge-done { background: #dcfce7; color: #166534; }
-    .badge-booked { background: #e0e7ff; color: #3730a3; }
+    .badge-clasico { background: #E6ECEB; color: #00645F; border: 1px solid #C2D4D2; }
+    .badge-terracotta { background: #F8E5DE; color: #9E472A; border: 1px solid #E8B9A8; }
+    .badge-cielo { background: #E3EDF5; color: #1E4E79; border: 1px solid #BFD4E6; }
+    .badge-var { background: #FDF3DC; color: #8A5A00; border: 1px solid #F0D699; }
+    .badge-curtains { background: #F4E3EC; color: #7D2E54; border: 1px solid #DFB8CC; }
+    .badge-done { background: #DCF2EA; color: #00645F; border: 1px solid #A3D9C6; }
+    .badge-booked { background: #EFE6E0; color: #5C4033; border: 1px solid #D9C5B8; }
 
     /* Checklist & Specs */
     .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .spec-box { background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
-    .spec-box .k { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
-    .spec-box .v { font-size: 14px; font-weight: 700; margin-top: 3px; }
+    .spec-box {
+      background: var(--murcia-cream-light);
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid var(--murcia-border);
+    }
+    .spec-box .k {
+      font-size: 10px;
+      color: var(--murcia-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 600;
+    }
+    .spec-box .v {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--murcia-ink);
+      margin-top: 4px;
+    }
     .check-row {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 10px;
-      background: #f8fafc;
-      border-radius: 10px;
+      gap: 11px;
+      padding: 12px;
+      background: var(--murcia-cream-light);
+      border-radius: 8px;
       margin-bottom: 8px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--murcia-border);
+      font-size: 13px;
+      line-height: 1.45;
+      text-transform: none;
+      letter-spacing: normal;
+      color: var(--murcia-ink);
+      font-weight: 400;
     }
-    .check-row input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--primary); }
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--murcia-green);
+      flex-shrink: 0;
+    }
 
     /* Interactive Floor Plan Viewport */
     .plan-toolbar {
@@ -141,14 +287,19 @@
     .plan-viewport {
       width: 100%;
       height: 400px;
-      background: #eef2f6;
-      border: 2px dashed #cbd5e1;
-      border-radius: 12px;
+      background: #F3ECE7;
+      border: 1.5px dashed var(--murcia-green);
+      border-radius: 10px;
       overflow: hidden;
       position: relative;
       touch-action: none;
     }
-    .plan-viewport.pin-mode { border-color: var(--danger); border-style: solid; cursor: crosshair; }
+    .plan-viewport.pin-mode {
+      border-color: var(--murcia-terracotta);
+      border-width: 2.5px;
+      border-style: solid;
+      cursor: crosshair;
+    }
     .plan-stage {
       position: absolute;
       top: 0; left: 0;
@@ -172,17 +323,17 @@
       height: 28px;
       margin-left: -14px;
       margin-top: -28px;
-      background: var(--danger);
-      color: #fff;
-      border: 2px solid #fff;
+      background: var(--murcia-terracotta);
+      color: #ffffff;
+      border: 2px solid #ffffff;
       border-radius: 50% 50% 50% 0;
       transform: rotate(-45deg);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 11px;
-      font-weight: 800;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
       pointer-events: auto;
     }
     .plan-pin span { transform: rotate(45deg); }
@@ -191,64 +342,81 @@
     .trade-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     .trade-btn {
       padding: 11px 8px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      font-size: 13px;
+      border: 1px solid var(--murcia-border);
+      border-radius: 8px;
+      background: var(--murcia-cream-light);
+      color: var(--murcia-ink);
+      font-size: 12px;
       font-weight: 600;
+      letter-spacing: 0.04em;
       text-align: center;
       cursor: pointer;
     }
-    .trade-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .trade-btn.active {
+      background: var(--murcia-green);
+      color: #ffffff;
+      border-color: var(--murcia-green);
+    }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 32, 30, 0.68);
       z-index: 100;
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
     .modal-sheet {
-      background: #fff;
+      background: var(--murcia-surface);
       width: 100%;
       max-width: 650px;
       max-height: 92vh;
       overflow-y: auto;
-      border-radius: 20px 20px 0 0;
+      border-radius: 18px 18px 0 0;
+      border-top: 3px solid var(--murcia-terracotta);
       padding: 20px 16px calc(env(safe-area-inset-bottom, 20px) + 16px);
     }
 
     /* Signature Pad */
     .sig-wrap {
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      background: #fff;
+      border: 1.5px solid var(--murcia-green);
+      border-radius: 10px;
+      background: #ffffff;
       position: relative;
       height: 170px;
       touch-action: none;
     }
-    canvas#sigCanvas { width: 100%; height: 100%; display: block; border-radius: 10px; }
+    canvas#sigCanvas { width: 100%; height: 100%; display: block; border-radius: 8px; }
 
     /* Defect Cards */
     .defect-row {
       display: flex;
       gap: 12px;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      padding: 12px;
+      background: var(--murcia-cream-light);
+      border: 1px solid var(--murcia-border);
+      border-radius: 8px;
       margin-bottom: 8px;
       align-items: center;
     }
     .defect-num {
       width: 28px; height: 28px; border-radius: 50%;
-      background: var(--danger); color: #fff;
-      font-weight: 700; font-size: 13px;
+      background: var(--murcia-terracotta); color: #ffffff;
+      font-weight: 700; font-size: 12px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .defect-thumb { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; background: #e2e8f0; flex-shrink: 0; }
+
+    /* Footer Colophon */
+    .brand-footer {
+      text-align: center;
+      padding: 18px 12px 8px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--murcia-muted);
+    }
 
     /* Toast */
     #toast {
@@ -256,14 +424,16 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 18px;
+      background: var(--murcia-green);
+      color: #ffffff;
+      border: 1px solid var(--murcia-cream);
+      padding: 12px 20px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 600;
+      letter-spacing: 0.05em;
       z-index: 200;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      box-shadow: 0 4px 16px rgba(0, 45, 42, 0.3);
     }
   </style>
 </head>
@@ -271,37 +441,51 @@
 
 <header>
   <div>
-    <h1>MURCIA INSPECTIONS</h1>
-    <span class="sub" id="headerSub">Sarazin &bull; Drive Property</span>
+    <div class="brand-lockup">
+      <!-- Murcia Breeze Block Brand Mark (SIL0070 Section 2.0) -->
+      <svg class="brand-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Murcia Brand Mark">
+        <path d="M6 6H44C44 27 27 44 6 44V6Z" stroke="currentColor" stroke-width="5.5"/>
+        <path d="M94 6H56C56 27 73 44 94 44V6Z" stroke="currentColor" stroke-width="5.5"/>
+        <path d="M6 94H44C44 73 27 56 6 56V94Z" stroke="currentColor" stroke-width="5.5"/>
+        <path d="M94 94H56C56 73 73 56 94 56V94Z" stroke="currentColor" stroke-width="5.5"/>
+        <path d="M50 18C56 34 66 44 82 50C66 56 56 66 50 82C44 66 34 56 18 50C34 44 44 34 50 18Z" stroke="currentColor" stroke-width="5.5"/>
+      </svg>
+      <div>
+        <div class="brand-wordmark">MURCIA</div>
+        <div class="brand-residences">RESIDENCES</div>
+      </div>
+    </div>
+    <span class="sub" id="headerSub">Cultivated Living &bull; Pre-Settlement Portal</span>
   </div>
   <div style="display:flex;gap:8px;">
-    <button id="btnBack" class="btn btn-sm btn-secondary hidden" onclick="showDashboard()">&larr; Lots</button>
-    <button id="btnLogout" class="btn btn-sm btn-secondary hidden" onclick="logout()">Sign Out</button>
+    <button id="btnBack" class="btn btn-sm btn-header hidden" onclick="showDashboard()">&larr; Lots</button>
+    <button id="btnLogout" class="btn btn-sm btn-header hidden" onclick="logout()">Sign Out</button>
   </div>
 </header>
 
 <div class="container">
 
   <!-- SCREEN 1: STAFF EMAIL LOGIN -->
-  <div id="viewLogin" class="card" style="margin-top:24px;">
-    <h2>Staff Sign-In</h2>
-    <p style="font-size:14px;color:var(--muted);margin-top:0;">
-      Enter your authorised <strong>Sarazin</strong>, <strong>Drive Property</strong>, or <strong>Hutchinson Builders</strong> email address to load your assigned Murcia apartments.
+  <div id="viewLogin" class="card" style="margin-top:24px;padding:24px 20px;">
+    <span class="eyebrow">Cultivated Living &bull; Woolloongabba</span>
+    <h2 style="font-size:26px;margin-bottom:8px;">Staff &amp; Concierge Sign-In</h2>
+    <p style="font-size:14px;color:var(--murcia-muted);line-height:1.55;margin-top:0;margin-bottom:18px;">
+      Enter your authorised <strong>Sarazin</strong>, <strong>Drive Property</strong>, <strong>Cue Property Settlements</strong>, or <strong>Hutchinson Builders</strong> email address to access the Murcia Residences pre-settlement programme.
     </p>
-    <label for="loginEmail">Work Email Address</label>
+    <label for="loginEmail">Authorised Work Email Address</label>
     <input type="email" id="loginEmail" placeholder="name@sarazin.com.au" autocomplete="email" />
-    <div style="margin-top:14px;">
-      <button id="btnLogin" class="btn" style="width:100%;" onclick="handleLogin()">Access Murcia Inspection App</button>
+    <div style="margin-top:16px;">
+      <button id="btnLogin" class="btn" style="width:100%;" onclick="handleLogin()">Access Murcia Inspection Portal</button>
     </div>
-    <p id="loginError" style="color:var(--danger);font-size:13px;margin-top:10px;" class="hidden"></p>
+    <p id="loginError" style="color:var(--murcia-terracotta-dark);font-size:13px;font-weight:600;margin-top:12px;" class="hidden"></p>
   </div>
 
   <!-- SCREEN 2: APARTMENT DASHBOARD -->
   <div id="viewDashboard" class="hidden">
     <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
       <div>
-        <div style="font-size:13px;color:var(--muted);">Purchaser Self-Booking Link</div>
-        <div style="font-size:12px;color:var(--primary);font-weight:600;word-break:break-all;" id="bookingLinkDisplay"></div>
+        <span class="eyebrow">Purchaser Self-Service Schedule</span>
+        <div style="font-size:12px;color:var(--murcia-green);font-weight:600;word-break:break-all;" id="bookingLinkDisplay"></div>
       </div>
       <button class="btn btn-sm btn-accent" onclick="copyBookingLink()">Copy Booking Link</button>
     </div>
@@ -324,27 +508,41 @@
   <div id="viewUnit" class="hidden">
     <!-- Unit Header & Purchaser Info -->
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
         <div>
-          <h2 id="uTitle" style="font-size:20px;margin-bottom:4px;">Lot 301</h2>
-          <div id="uSubtitle" style="font-size:13px;color:var(--muted);">Level 3 &bull; TYPE A &bull; 1 BED, 1 BATH</div>
+          <span class="eyebrow">Pre-Settlement Walkthrough</span>
+          <h2 id="uTitle" style="font-size:26px;margin-bottom:4px;">Lot 301</h2>
+          <div id="uSubtitle" style="font-size:13px;color:var(--murcia-muted);">Level 3 &bull; TYPE A &bull; 1 BED, 1 BATH</div>
         </div>
         <span id="uStatusBadge" class="badge badge-clasico">SOLD</span>
       </div>
 
-      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:13px;">
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--murcia-border);font-size:13px;line-height:1.6;">
         <div><strong>Purchaser(s):</strong> <span id="uPurchaser">-</span></div>
         <div><strong>Contact:</strong> <span id="uContact">-</span></div>
         <div><strong>Booking Slot:</strong> <span id="uBooking">-</span></div>
-        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+
+        <!-- Cue Property Settlements Attendee / QA Tracking -->
+        <div style="margin-top:12px;">
+          <label for="inspectionAttendeeType">Inspection Conducted With (Cue / QA Tracking)</label>
+          <select id="inspectionAttendeeType">
+            <option value="Purchaser">Purchaser</option>
+            <option value="Purchaser + Buyer's Agent">Purchaser + Buyer's Agent</option>
+            <option value="Purchaser + 3rd-Party QA Inspector">Purchaser + 3rd-Party QA Inspector</option>
+            <option value="Internal Sarazin / Drive Pre-Check">Internal Sarazin / Drive Pre-Check</option>
+          </select>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
           <a id="btnViewPlanDoc" href="#" target="_blank" class="btn btn-sm btn-secondary hidden">Open Contract Plan</a>
-          <a id="btnViewInclusionsDoc" href="#" target="_blank" class="btn btn-sm btn-secondary hidden">Open Inclusions PDF</a>
+          <a id="btnViewInclusionsDoc" href="#" target="_blank" class="btn btn-sm btn-secondary hidden">Open Inclusions Schedule</a>
         </div>
       </div>
     </div>
 
     <!-- Selections & Variations Verification -->
     <div class="card">
+      <span class="eyebrow">Schedule of Finishes &amp; Inclusions</span>
       <h2>1. Finishes, Upgrades &amp; Variations Verification</h2>
       <div class="spec-grid">
         <div class="spec-box"><div class="k">Colour Scheme</div><div class="v" id="uColour">-</div></div>
@@ -353,9 +551,9 @@
         <div class="spec-box"><div class="k">F&amp;P Integrated Fridge</div><div class="v" id="uFpFridge">-</div></div>
       </div>
 
-      <div id="uVariationBox" class="spec-box" style="margin-bottom:12px;background:#fffbeb;border-color:#fde68a;">
-        <div class="k" style="color:#92400e;">Contracted Variations &amp; Custom Specs</div>
-        <div class="v" id="uVariationDesc" style="font-size:13px;font-weight:500;line-height:1.45;margin-top:4px;">None</div>
+      <div id="uVariationBox" class="spec-box" style="margin-bottom:14px;background:#F9EFEA;border-color:#E2C4B4;">
+        <div class="k" style="color:var(--murcia-terracotta-dark);">Contracted Variations &amp; Special Conditions</div>
+        <div class="v" id="uVariationDesc" style="font-size:13px;font-weight:500;line-height:1.5;margin-top:5px;">None</div>
       </div>
 
       <label class="check-row">
@@ -366,7 +564,7 @@
         <input type="checkbox" id="chkUpgrades" />
         <span><strong>Upgrades, Appliances &amp; Variations Verified:</strong> Confirmed all contracted upgrades and variations are installed per plan.</span>
       </label>
-      <label class="check-row hidden" id="chkCurtainsRow" style="background:#fef3c7;border-color:#fcd34d;">
+      <label class="check-row hidden" id="chkCurtainsRow" style="background:#F8E5DE;border-color:#E8B9A8;">
         <input type="checkbox" id="chkCurtains" />
         <span><strong>Contracted Curtains Installed:</strong> Confirmed curtains are installed across all external windows and sliding doors per contract special condition.</span>
       </label>
@@ -374,6 +572,7 @@
 
     <!-- Interactive Floor Plan Pin-Dropper -->
     <div class="card">
+      <span class="eyebrow">Architectural Plan Mark-Up</span>
       <h2>2. Digital Floor Plan &amp; Defect Pin-Dropper</h2>
       <div class="plan-toolbar">
         <button id="btnTogglePinMode" class="btn btn-sm btn-danger" onclick="togglePinMode()">+ Drop Defect Pin</button>
@@ -383,8 +582,8 @@
           <button class="btn btn-sm btn-secondary" onclick="resetPlanView()">Reset</button>
         </div>
       </div>
-      <p id="pinInstruction" style="font-size:12px;color:var(--muted);margin:0 0 8px;">
-        Pinch or use Zoom buttons to inspect plan. Tap <strong>+ Drop Defect Pin</strong>, then tap the exact defect location on the plan.
+      <p id="pinInstruction" style="font-size:12px;color:var(--murcia-muted);margin:0 0 10px;line-height:1.45;">
+        Pinch or use Zoom controls to inspect the plan. Tap <strong>+ Drop Defect Pin</strong>, then tap the exact defect location on the floor plan.
       </p>
 
       <div id="planViewport" class="plan-viewport">
@@ -397,26 +596,32 @@
 
     <!-- Logged Defects List -->
     <div class="card">
+      <span class="eyebrow">Rectification Register</span>
       <h2>3. Recorded Defects (<span id="defectCount">0</span>)</h2>
       <div id="defectListContainer">
-        <p style="font-size:13px;color:var(--muted);">No defects pinned for this apartment yet.</p>
+        <p style="font-size:13px;color:var(--murcia-muted);">No defects pinned for this apartment yet.</p>
       </div>
     </div>
 
     <!-- Purchaser Finger Sign-Off -->
     <div class="card">
+      <span class="eyebrow">Settlement Handover Acknowledgement</span>
       <h2>4. Purchaser Pre-Settlement Sign-Off</h2>
-      <p style="font-size:13px;color:var(--muted);margin-top:0;">
-        Purchaser to sign below with finger to confirm selections inspected and defects noted above. Submitting packages all photos &amp; signed PDF into Google Drive and emails copies to Purchaser &amp; Hutchinson Builders.
+      <p style="font-size:13px;color:var(--murcia-muted);line-height:1.5;margin-top:0;">
+        Purchaser to sign below with finger to confirm finishes inspected and items noted above. Submitting packages all photos &amp; signed PDF into Google Drive and circulates copies to the Purchaser, Sarazin, Cue &amp; Hutchinson Builders.
       </p>
       <div class="sig-wrap">
         <canvas id="sigCanvas"></canvas>
       </div>
-      <div style="display:flex;justify-content:space-between;margin-top:10px;gap:10px;">
+      <div style="display:flex;justify-content:space-between;margin-top:12px;gap:10px;">
         <button class="btn btn-sm btn-secondary" onclick="clearSignature()">Clear Signature</button>
         <button id="btnSubmitSignOff" class="btn btn-success" style="flex:1;" onclick="submitSignOff()">Complete &amp; Send Sign-Off Package</button>
       </div>
     </div>
+  </div>
+
+  <div class="brand-footer">
+    Murcia Residences &bull; Cultivated Living &bull; Brought to you by Sarazin
   </div>
 
 </div>
@@ -424,13 +629,23 @@
 <!-- DEFECT INPUT MODAL -->
 <div id="defectModal" class="modal-backdrop hidden">
   <div class="modal-sheet">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h2 style="margin:0;">Log Defect at Pin (<span id="modalCoords"></span>)</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div>
+        <span class="eyebrow">Pin Coordinates (<span id="modalCoords"></span>)</span>
+        <h2 style="margin:0;">Log Defect Item</h2>
+      </div>
       <button class="btn btn-sm btn-secondary" onclick="closeDefectModal()">Cancel</button>
     </div>
 
     <label>Select Trade</label>
     <div class="trade-grid" id="tradeGrid"></div>
+
+    <label for="defectSource">Raised By (Purchaser / 3rd-Party QA)</label>
+    <select id="defectSource" style="margin-bottom:12px;">
+      <option value="Purchaser / Sarazin Walkthrough">Purchaser / Sarazin Walkthrough</option>
+      <option value="3rd-Party QA Inspector">3rd-Party QA Inspector</option>
+      <option value="Buyer's Agent">Buyer's Agent</option>
+    </select>
 
     <label for="defectLocation">Room / Area</label>
     <input type="text" id="defectLocation" placeholder="e.g. Kitchen, Master Ensuite, Balcony, Bed 2" style="margin-bottom:12px;" />
@@ -440,7 +655,7 @@
 
     <label>Take / Attach Photo</label>
     <input type="file" id="defectPhotoInput" accept="image/*" capture="environment" onchange="handlePhotoSelected(event)" style="margin-bottom:10px;" />
-    <img id="photoPreview" class="hidden" style="width:100%;max-height:180px;object-fit:contain;border-radius:10px;margin-bottom:12px;background:#f1f5f9;" />
+    <img id="photoPreview" class="hidden" style="width:100%;max-height:180px;object-fit:contain;border-radius:8px;margin-bottom:12px;background:#F3ECE7;" />
 
     <button id="btnSaveDefect" class="btn" style="width:100%;" onclick="saveDefect()">Save Defect &amp; Pin to Plan</button>
   </div>
@@ -467,7 +682,6 @@
     planY: 0
   };
 
-  // Auto-restore session if saved
   window.addEventListener('DOMContentLoaded', () => {
     const savedEmail = localStorage.getItem('murcia_staff_email');
     if (savedEmail) {
@@ -503,7 +717,7 @@
         errEl.textContent = data.error || 'Access denied.';
         errEl.classList.remove('hidden');
         btn.disabled = false;
-        btn.textContent = 'Access Murcia Inspection App';
+        btn.textContent = 'Access Murcia Inspection Portal';
         return;
       }
 
@@ -524,7 +738,7 @@
       errEl.classList.remove('hidden');
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Access Murcia Inspection App';
+      btn.textContent = 'Access Murcia Inspection Portal';
     }
   }
 
@@ -569,7 +783,7 @@
     });
 
     if (filtered.length === 0) {
-      container.innerHTML = '<div class="card"><p style="margin:0;color:var(--muted);">No matching apartments found.</p></div>';
+      container.innerHTML = '<div class="card"><p style="margin:0;color:var(--murcia-muted);">No matching apartments found.</p></div>';
       return;
     }
 
@@ -586,23 +800,23 @@
       return `
         <div class="unit-item" onclick="openUnit('${lot.replace(/'/g, "\\'")}')">
           <div>
-            <div style="font-size:17px;font-weight:700;color:var(--primary);">
-              Lot ${lot} <span style="font-size:13px;font-weight:500;color:var(--muted);">• Lvl ${u['Level']} • ${u['Type']}</span>
+            <div style="font-family:var(--font-serif);font-size:20px;font-weight:600;color:var(--murcia-green);">
+              Lot ${lot} <span style="font-family:var(--font-sans);font-size:12px;font-weight:500;color:var(--murcia-muted);">&bull; Level ${u['Level']} &bull; ${u['Type']}</span>
             </div>
-            <div style="font-size:13px;color:var(--muted);margin-top:2px;">
-              ${u['Make-up']} ${u['Purchaser Name(s)'] ? '• ' + u['Purchaser Name(s)'] : ''}
+            <div style="font-size:13px;color:var(--murcia-muted);margin-top:2px;">
+              ${u['Make-up']} ${u['Purchaser Name(s)'] ? '&bull; <strong>' + u['Purchaser Name(s)'] + '</strong>' : ''}
             </div>
-            <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;">
+            <div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;">
               <span class="badge ${schemeClass}">${scheme}</span>
               ${hasVar ? '<span class="badge badge-var">Variation</span>' : ''}
-              ${hasCurtains ? '<span class="badge" style="background:#fce7f3;color:#9d174d;">Curtains</span>' : ''}
+              ${hasCurtains ? '<span class="badge badge-curtains">Curtains</span>' : ''}
               ${booked ? `<span class="badge badge-booked">Booked: ${booked}</span>` : ''}
               ${done ? '<span class="badge badge-done">Signed Off</span>' : ''}
             </div>
           </div>
-          <div style="text-align:right;">
-            <div style="font-size:18px;font-weight:800;color:${defects.length > 0 ? 'var(--danger)' : 'var(--muted)'};">${defects.length}</div>
-            <div style="font-size:11px;color:var(--muted);">Defects</div>
+          <div style="text-align:right;padding-left:10px;">
+            <div style="font-family:var(--font-serif);font-size:24px;font-weight:600;color:${defects.length > 0 ? 'var(--murcia-terracotta)' : 'var(--murcia-muted)'};">${defects.length}</div>
+            <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--murcia-muted);">Defects</div>
           </div>
         </div>
       `;
@@ -628,7 +842,6 @@
     document.getElementById('uContact').textContent = `${unit['Purchaser Phone'] || '-'} | ${unit['Purchaser Email'] || '-'}`;
     document.getElementById('uBooking').textContent = unit['Pre-settlement Booking (Date / Time)'] || 'Unscheduled';
 
-    // Contract Floor Plan & Inclusions Links
     const planLink = String(unit['Contract Floor Plan'] || '').trim();
     const incLink = String(unit['Contract Inclusions List'] || '').trim();
     const btnPlan = document.getElementById('btnViewPlanDoc');
@@ -640,7 +853,6 @@
     if (incLink) { btnInc.href = incLink; btnInc.classList.remove('hidden'); }
     else { btnInc.classList.add('hidden'); }
 
-    // Selections & Variations
     document.getElementById('uColour').textContent = unit['Colour Scheme'] || '-';
     document.getElementById('uUpgrade').textContent = unit['Upgrade'] || '-';
     document.getElementById('uWineFridge').textContent = unit['Wine Fridge (80)'] || '-';
@@ -660,7 +872,6 @@
       curtainsRow.classList.add('hidden');
     }
 
-    // Load Floor Plan Image (supports Google Drive file links or direct PNG/JPG URLs)
     const imgEl = document.getElementById('planImage');
     imgEl.src = resolveFloorPlanImageUrl(planLink, unit['Lot'], unit['Type']);
     resetPlanView();
@@ -670,23 +881,21 @@
 
   function resolveFloorPlanImageUrl(rawUrl, lot, unitType) {
     if (rawUrl) {
-      // Convert Google Drive share link to direct image thumbnail/view
       const driveMatch = rawUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || rawUrl.match(/id=([a-zA-Z0-9_-]+)/);
       if (driveMatch) {
         return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1600`;
       }
       if (rawUrl.match(/\.(png|jpg|jpeg|webp|svg)/i)) return rawUrl;
     }
-    // Fallback interactive architectural grid SVG if floor plan image URL not yet linked in Col N
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-      <rect width="800" height="600" fill="#f8fafc"/>
-      <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="1"/></pattern></defs>
+      <rect width="800" height="600" fill="#FCF9F7"/>
+      <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#EBDAD0" stroke-width="1"/></pattern></defs>
       <rect width="800" height="600" fill="url(#grid)"/>
-      <rect x="60" y="60" width="680" height="480" fill="none" stroke="#14284b" stroke-width="4"/>
-      <line x1="380" y1="60" x2="380" y2="340" stroke="#14284b" stroke-width="3"/>
-      <line x1="60" y1="340" x2="520" y2="340" stroke="#14284b" stroke-width="3"/>
-      <text x="400" y="290" font-family="sans-serif" font-size="22" font-weight="bold" fill="#14284b" text-anchor="middle">LOT ${lot} — ${unitType}</text>
-      <text x="400" y="320" font-family="sans-serif" font-size="14" fill="#64748b" text-anchor="middle">Tap "+ Drop Defect Pin" above and tap anywhere to mark defect location</text>
+      <rect x="60" y="60" width="680" height="480" fill="none" stroke="#00645F" stroke-width="4"/>
+      <line x1="380" y1="60" x2="380" y2="340" stroke="#00645F" stroke-width="3"/>
+      <line x1="60" y1="340" x2="520" y2="340" stroke="#00645F" stroke-width="3"/>
+      <text x="400" y="285" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#00645F" text-anchor="middle">MURCIA — LOT ${lot} (${unitType})</text>
+      <text x="400" y="318" font-family="sans-serif" font-size="13" fill="#5A6B69" text-anchor="middle">Tap "+ Drop Defect Pin" above and tap anywhere to mark defect location</text>
     </svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
@@ -801,7 +1010,6 @@
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        // Compress image client-side to max 1280px width for fast upload
         const canvas = document.createElement('canvas');
         const maxW = 1280;
         const scale = Math.min(1, maxW / img.width);
@@ -821,12 +1029,15 @@
   }
 
   async function saveDefect() {
-    const note = document.getElementById('defectNote').value.trim();
+    const rawNote = document.getElementById('defectNote').value.trim();
     const location = document.getElementById('defectLocation').value.trim();
-    if (!note) {
+    const source = document.getElementById('defectSource').value;
+    if (!rawNote) {
       alert('Please enter a short note describing the defect.');
       return;
     }
+
+    const note = source === '3rd-Party QA Inspector' ? `[3rd-Party QA] ${rawNote}` : rawNote;
 
     const btn = document.getElementById('btnSaveDefect');
     btn.disabled = true;
@@ -875,17 +1086,15 @@
     const defects = STATE.defectsByLot[lot] || [];
     document.getElementById('defectCount').textContent = defects.length;
 
-    // Render pins on floor plan
     const pinsLayer = document.getElementById('pinsLayer');
     pinsLayer.innerHTML = defects.map((d, idx) => {
       if (!d.planX || !d.planY) return '';
       return `<div class="plan-pin" style="left:${d.planX}%;top:${d.planY}%;" title="${d.trade}: ${d.note}"><span>${idx + 1}</span></div>`;
     }).join('');
 
-    // Render defect list cards
     const listEl = document.getElementById('defectListContainer');
     if (defects.length === 0) {
-      listEl.innerHTML = '<p style="font-size:13px;color:var(--muted);">No defects pinned for this apartment yet.</p>';
+      listEl.innerHTML = '<p style="font-size:13px;color:var(--murcia-muted);">No defects pinned for this apartment yet.</p>';
       return;
     }
 
@@ -893,9 +1102,9 @@
       <div class="defect-row">
         <div class="defect-num">${idx + 1}</div>
         <div style="flex:1;">
-          <div style="font-size:13px;font-weight:700;color:var(--primary);">${d.trade} ${d.location ? '• ' + d.location : ''}</div>
-          <div style="font-size:14px;margin-top:2px;">${d.note}</div>
-          ${d.photoUrl ? `<a href="${d.photoUrl}" target="_blank" style="font-size:12px;color:var(--accent);font-weight:600;">View Full Photo &rarr;</a>` : ''}
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--murcia-green);">${d.trade} ${d.location ? '&bull; ' + d.location : ''}</div>
+          <div style="font-size:14px;margin-top:3px;">${d.note}</div>
+          ${d.photoUrl ? `<a href="${d.photoUrl}" target="_blank" style="font-size:12px;color:var(--murcia-terracotta);font-weight:600;display:inline-block;margin-top:4px;">View Full Photo &rarr;</a>` : ''}
         </div>
       </div>
     `).join('');
@@ -915,7 +1124,7 @@
       canvas.height = rect.height;
       sigCtx.lineWidth = 2.5;
       sigCtx.lineCap = 'round';
-      sigCtx.strokeStyle = '#0f172a';
+      sigCtx.strokeStyle = '#00645F';
     };
     window.addEventListener('resize', resize);
     setTimeout(resize, 300);
@@ -972,6 +1181,7 @@
     const canvas = document.getElementById('sigCanvas');
     const sigBase64 = canvas.toDataURL('image/png');
     const lot = String(STATE.currentUnit['Lot']);
+    const attendeeType = document.getElementById('inspectionAttendeeType').value;
 
     const payload = {
       action: 'completeInspection',
@@ -979,6 +1189,7 @@
       lot: lot,
       purchaserName: STATE.currentUnit['Purchaser Name(s)'] || '',
       purchaserEmail: STATE.currentUnit['Purchaser Email'] || '',
+      attendeeType: attendeeType,
       selectionsConfirmed: true,
       curtainsConfirmed: needsCurtains ? 'YES — Installed & Verified' : 'N/A',
       signatureBase64: sigBase64
