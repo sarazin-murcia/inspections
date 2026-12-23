@@ -1,0 +1,19 @@
+{
+  "name": "Murcia Residences Portal",
+  "short_name": "Murcia",
+  "description": "Murcia Residences — Cultivated Living & Pre-Settlement Inspection Portal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#00645F",
+  "theme_color": "#00645F",
+  "icons": [
+    {
+      "src": "murcia-icon-small.png?v=5",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
