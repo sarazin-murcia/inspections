@@ -179,7 +179,7 @@ function renderUnitList() {
     const buyerNames = u.purchaserDisplay || (u.purchasers || []).map(p => p.name).filter(Boolean).join(' & ');
 
     return `
-      <div class="unit-tile ${tileCls} ${canClick ? 'clickable' : ''}" onclick="handleLotTileClick('${escapeHtml(lot)}')">
+      <div class="unit-tile ${tileCls} ${canClick ? 'clickable' : ''}" data-lot="${escapeHtml(lot.trim())}" onclick="handleLotTileClick(this.getAttribute('data-lot'))">
         <div class="tile-row-top">
           <div class="tile-unit-id"><span class="tile-unit-num">${escapeHtml(lot)}</span><span class="tile-unit-type">Level ${escapeHtml(u.level)} &bull; ${escapeHtml(u.type)}</span></div>
           <span class="badge ${soldMeta.cls}">${soldMeta.text}</span>
@@ -203,7 +203,13 @@ function renderUnitList() {
 }
 
 function handleLotTileClick(lot) {
-  if (isAdminUser()) openAdminUnit(lot);
-  else if (!document.getElementById('navInspect').disabled) openInspectUnit(lot);
-  else showToast('Unit ' + lot + ' — Admin inspection is restricted to Admin staff.');
+  const cleanLot = String(lot ?? '').trim();
+  if (!cleanLot) return;
+  if (isAdminUser() && typeof openAdminUnit === 'function') {
+    openAdminUnit(cleanLot);
+  } else if (!document.getElementById('navInspect').disabled && typeof openInspectUnit === 'function') {
+    openInspectUnit(cleanLot);
+  } else {
+    showToast('Unit ' + cleanLot + ' — Admin inspection is restricted to Admin staff.');
+  }
 }

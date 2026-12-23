@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.1.0" />
+  <link rel="stylesheet" href="styles.css?v=4.1.1" />
 </head>
 <body>
 
@@ -76,6 +76,12 @@
       <div class="stat-pill"><div class="num" id="statSold">-</div><div class="lbl">Sold</div></div>
       <div class="stat-pill"><div class="num" id="statCompliant" style="color:var(--sold-fg);">-</div><div class="lbl">Compliant</div></div>
       <div class="stat-pill"><div class="num" id="statOpenDef" style="color:var(--murcia-terracotta);">-</div><div class="lbl">Open Def.</div></div>
+    </div>
+
+    <div style="margin-bottom:8px;">
+      <select id="lotsQuickUnitPicker" onchange="if(this.value){ handleLotTileClick(this.value); this.value=''; }">
+        <option value="">Quick jump to individual unit...</option>
+      </select>
     </div>
 
     <div class="filter-bar">
@@ -351,7 +357,7 @@
   </div>
 
   <div class="brand-footer">
-    Murcia Residences &bull; Cultivated Living &bull; Sarazin <span id="appVersionBadge" style="opacity:0.75;">&bull; v4.1.0</span>
+    Murcia Residences &bull; Cultivated Living &bull; Sarazin <span id="appVersionBadge" style="opacity:0.75;">&bull; v4.1.1</span>
   </div>
 </div>
 
@@ -385,10 +391,10 @@
 
 <div id="toast" class="hidden"></div>
 
-<script src="app.js?v=4.1.0"></script>
-<script src="lots.js?v=4.1.0"></script>
-<script src="admin.js?v=4.1.0"></script>
-<script src="book.js?v=4.1.0"></script>
-<script src="inspect.js?v=4.1.0"></script>
+<script src="app.js?v=4.1.1"></script>
+<script src="lots.js?v=4.1.1"></script>
+<script src="admin.js?v=4.1.1"></script>
+<script src="book.js?v=4.1.1"></script>
+<script src="inspect.js?v=4.1.1"></script>
 </body>
 </html>

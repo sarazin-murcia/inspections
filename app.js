@@ -302,13 +302,26 @@ function getUnitComplianceState(u) {
   return 'UNINSPECTED';
 }
 
+function findUnitByLot(lotRaw) {
+  const target = String(lotRaw ?? '').trim();
+  if (!target) return null;
+  return STATE.units.find(u => String(u.lot ?? '').trim() === target)
+      || STATE.units.find(u => String(u.lot ?? '').trim().toLowerCase() === target.toLowerCase())
+      || null;
+}
+
 function populateUnitPickers() {
   const optsHtml = STATE.units.map(u => {
+    const lotVal = String(u.lot ?? '').trim();
     const s = isUnitSold(u) ? 'SOLD' : 'UNSOLD';
-    return `<option value="${escapeHtml(u.lot)}">Unit ${escapeHtml(u.lot)} — Lvl ${escapeHtml(u.level)} ${escapeHtml(u.type)} (${s})</option>`;
+    return `<option value="${escapeHtml(lotVal)}">Unit ${escapeHtml(lotVal)} — Lvl ${escapeHtml(u.level)} ${escapeHtml(u.type)} (${s})</option>`;
   }).join('');
-  document.getElementById('adminLotPicker').innerHTML = '<option value="">Select a unit to inspect...</option>' + optsHtml;
-  document.getElementById('inspectLotPicker').innerHTML = '<option value="">Select apartment for pre-settlement walkthrough...</option>' + optsHtml;
+  const lotsPicker = document.getElementById('lotsQuickUnitPicker');
+  if (lotsPicker) lotsPicker.innerHTML = '<option value="">Quick jump to individual unit...</option>' + optsHtml;
+  const adminPicker = document.getElementById('adminLotPicker');
+  if (adminPicker) adminPicker.innerHTML = '<option value="">Select a unit to inspect...</option>' + optsHtml;
+  const inspectPicker = document.getElementById('inspectLotPicker');
+  if (inspectPicker) inspectPicker.innerHTML = '<option value="">Select apartment for pre-settlement walkthrough...</option>' + optsHtml;
 }
 
 function openDefectModal(xPct, yPct) {

@@ -73,7 +73,7 @@ function getChecklistPayloadMeta(unit) {
 }
 
 function recomputeLocalUnitState(lot) {
-  const unit = STATE.units.find(u => String(u.lot) === String(lot));
+  const unit = findUnitByLot(lot);
   if (!unit) return;
   const { requiredKeys, itemLabels } = getChecklistPayloadMeta(unit);
   const checklist = STATE.adminChecks[String(lot)] || {};
@@ -93,8 +93,7 @@ function recomputeLocalUnitState(lot) {
     return '• ' + prefix + String(d.note || '').trim();
   });
   const combined = failedBullets.concat(defBullets);
-  unit.notesRequired = combined.join('
-');
+  unit.notesRequired = combined.join('\n');
   if (combined.length > 0) unit.compliance = 'N';
   else if (allRequiredYes || (nonCurtainReq.length === 0 && anyChecked)) unit.compliance = 'Y';
   else unit.compliance = '';
@@ -160,13 +159,22 @@ function renderAdminSummaryAnalytics() {
 }
 
 function openAdminUnit(lot) {
-  const unit = STATE.units.find(u => String(u.lot) === String(lot));
-  if (!unit) return;
+  const unit = findUnitByLot(lot);
+  if (!unit) {
+    showToast('Could not locate Unit ' + String(lot || '').trim());
+    return;
+  }
   STATE.currentUnit = unit;
   STATE.pinMode = false;
   updatePinModeUI();
-  document.getElementById('adminLotPicker').value = String(unit.lot);
-  switchPage('admin');
+  const picker = document.getElementById('adminLotPicker');
+  if (picker) picker.value = String(unit.lot ?? '').trim();
+  if (STATE.activePage === 'admin') {
+    renderAdminUnit(unit);
+    window.scrollTo(0, 0);
+  } else {
+    switchPage('admin');
+  }
 }
 
 function renderAdminUnit(unit) {
@@ -293,7 +301,7 @@ async function saveAdminChecklist() {
 }
 
 function applyComplianceSyncToUnit(lot, syncRes) {
-  const unit = STATE.units.find(u => String(u.lot) === String(lot));
+  const unit = findUnitByLot(lot);
   if (!unit || !syncRes) return;
   if (syncRes.compliance !== undefined) unit.compliance = syncRes.compliance;
   if (syncRes.lastInspectionDate) unit.lastInspectionDate = syncRes.lastInspectionDate;

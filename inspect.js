@@ -1,9 +1,18 @@
 function openInspectUnit(lot) {
-  const unit = STATE.units.find(u => String(u.lot) === String(lot));
-  if (!unit) return;
+  const unit = findUnitByLot(lot);
+  if (!unit) {
+    showToast('Could not locate Unit ' + String(lot || '').trim());
+    return;
+  }
   STATE.inspectUnit = unit;
-  document.getElementById('inspectLotPicker').value = String(unit.lot);
-  switchPage('inspect');
+  const picker = document.getElementById('inspectLotPicker');
+  if (picker) picker.value = String(unit.lot ?? '').trim();
+  if (STATE.activePage === 'inspect') {
+    renderInspectUnit(unit);
+    window.scrollTo(0, 0);
+  } else {
+    switchPage('inspect');
+  }
 }
 
 function renderInspectUnit(unit) {
