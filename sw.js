@@ -9,7 +9,7 @@
  *    bypassing browser HTTP cache, and reloads while keeping staff signed in.
  */
 
-const APP_VERSION = 'v4.1.1';
+const APP_VERSION = 'v4.1.2';
 const CACHE_NAME = 'murcia-portal-' + APP_VERSION;
 
 const CORE_ASSETS = [
