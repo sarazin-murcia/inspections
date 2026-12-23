@@ -48,15 +48,16 @@ function renderLotsPage() {
   const unitsSec = document.getElementById('levelUnitsSection');
   const btnBack = document.getElementById('btnBackToLevels');
   const btnFlip = document.getElementById('btnToggleStackOrder');
+  const viewLbl = document.getElementById('lotsViewLabel');
   const breadBar = document.getElementById('levelBreadcrumbBar');
+  if (btnFlip) btnFlip.classList.add('hidden');
+  if (viewLbl) viewLbl.classList.add('hidden');
 
   if (STATE.selectedLevel === null && !hasGlobalOverride) {
     stackEl.classList.remove('hidden');
-    stackEl.classList.toggle('stack-reverse', STATE.stackReverse);
+    stackEl.classList.remove('stack-reverse');
     unitsSec.classList.add('hidden');
     btnBack.classList.add('hidden');
-    btnFlip.classList.remove('hidden');
-    document.getElementById('lotsViewLabel').innerHTML = STATE.stackReverse ? 'Building Elevation (High &rarr; G)' : 'Building Stack (G &rarr; High)';
 
     const groups = new Map();
     [
@@ -82,9 +83,17 @@ function renderLotsPage() {
       if (g.total === 0) {
         return `<div class="level-tile podium-tier"><div><div class="level-name" style="color:var(--murcia-muted);">${escapeHtml(lvlTitle)}</div><div class="level-total">${escapeHtml(g.podiumSub || 'Non-Residential Level')}</div></div><span class="badge badge-pending">Podium / Base</span></div>`;
       }
+      let taperCls = '';
+      if (g.sortKey === 29) taperCls = 'tier-taper-5';
+      else if (g.sortKey >= 24 && g.sortKey <= 28) taperCls = 'tier-taper-4';
+      else if (g.sortKey >= 21 && g.sortKey <= 23) taperCls = 'tier-taper-3';
+      else if (g.sortKey >= 16 && g.sortKey <= 20) taperCls = 'tier-taper-2';
+      else if (g.sortKey >= 13 && g.sortKey <= 15) taperCls = 'tier-taper-1';
+
+      const shortLvl = g.sortKey === 0 ? 'G' : (g.sortKey === 29 ? 'L29' : lvlTitle);
       return `
-        <div class="level-tile" onclick="openLevelUnits(${g.sortKey}, 'ALL')">
-          <div><div class="level-name">${escapeHtml(lvlTitle)}</div><div class="level-total">${g.total} ${g.total === 1 ? 'Unit' : 'Units'}</div></div>
+        <div class="level-tile ${taperCls}" onclick="openLevelUnits(${g.sortKey}, 'ALL')">
+          <div><div class="level-name">${escapeHtml(shortLvl)}</div><div class="level-total">${g.total} ${g.total === 1 ? 'Unit' : 'Units'}</div></div>
           <div class="level-boxes" onclick="event.stopPropagation()">
             <button type="button" class="lvl-box lvl-box-ok" onclick="openLevelUnits(${g.sortKey}, 'COMPLIANT')">${g.ok}</button>
             <button type="button" class="lvl-box lvl-box-bad" onclick="openLevelUnits(${g.sortKey}, 'DEFECTS')">${g.bad}</button>

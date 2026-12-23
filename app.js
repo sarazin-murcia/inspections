@@ -150,7 +150,20 @@ async function handleLogin() {
 
     localStorage.setItem('murcia_staff_email', email);
     STATE.user = data.user;
-    STATE.units = data.units || [];
+    STATE.units = (data.units || []).map(u => {
+      const bookingSlot = String(u.bookingDateTime || u.bookingSlot || '').trim();
+      const completedAt = String(u.completedDateTime || u.completedAt || '').trim();
+      const manager = String(u.presettlementManager || u.manager || '').trim();
+      const valuationDate = String(u.valuationDate || u.valuationBooking || '').trim();
+      const valuationComp = String(u.valuationCompleted || u.valuationComp || '').trim();
+      return Object.assign({}, u, {
+        bookingSlot,
+        completedAt,
+        manager,
+        valuationDate,
+        valuationComp
+      });
+    });
     STATE.defectsByLot = data.defectsByLot || {};
     STATE.adminChecks = normalizeAdminChecksMap(data.adminChecksByLot || data.adminChecks);
     STATE.bookings = data.bookings || [];

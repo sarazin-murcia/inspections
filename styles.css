@@ -274,3 +274,55 @@ label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08e
   padding: 12px 18px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
   z-index: 200; max-width: 92vw; text-align: center; box-shadow: 0 4px 16px rgba(0, 45, 42, 0.3);
 }
+
+/* Tapered centre-justified building stack (Level 29 at top -> Ground at bottom) */
+.building-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.level-tile {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--murcia-border);
+  border-left: 5px solid var(--murcia-green);
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.level-tile.tier-taper-1 { width: 92%; }
+.level-tile.tier-taper-2 { width: 82%; }
+.level-tile.tier-taper-3 { width: 74%; }
+.level-tile.tier-taper-4 { width: 66%; }
+.level-tile.tier-taper-5 { width: 58%; padding: 8px 8px; }
+.level-tile.tier-taper-5 .level-name { font-size: 14px; white-space: nowrap; }
+.level-tile.tier-taper-5 .level-total { font-size: 10px; white-space: nowrap; }
+.level-tile.tier-taper-5 .lvl-box { min-width: 26px; padding: 4px 5px; font-size: 10.5px; }
+.level-tile.tier-taper-5 .level-boxes { gap: 4px; flex-wrap: nowrap; }
+
+/* Uniform 10-box ADMIN summary grid */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+  grid-auto-rows: 1fr;
+}
+.meta-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 64px;
+}
+.purchaser-email-link {
+  color: var(--murcia-green);
+  text-decoration: underline;
+  font-size: 12px;
+  word-break: break-all;
+}

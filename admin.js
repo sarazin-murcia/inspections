@@ -39,8 +39,8 @@ const BUILTIN_FLOORPLAN_RULES = [
 
 function buildUnitChecklistItems(u) {
   const scheme = String(u.colourScheme || 'CLASICO').toUpperCase();
-  const pkg = hasUnitCielo(u) ? 'CIELO Collection' : (hasUnitUpgrade(u) ? 'Upgrade Package' : 'Standard Finish');
-  const items = [{ key: 'baseSpec', label: `Base Finishes & Colour Scheme (${scheme} — ${pkg})`, isCurtain: false }];
+  const schemeLabel = scheme === 'TERRACOTTA' ? 'TERRACOTTA' : 'CLASICO';
+  const items = [{ key: 'baseSpec', label: schemeLabel, isCurtain: false }];
   if (isYes(u.tapware))  items.push({ key: 'tapware',  label: 'Tapware (bronze)', isCurtain: false });
   if (isYes(u.tiling))   items.push({ key: 'tiling',   label: 'Tiling (full height)', isCurtain: false });
   if (isYes(u.miele))    items.push({ key: 'miele',    label: 'Miele Appliances', isCurtain: false });
@@ -57,9 +57,9 @@ function buildUnitChecklistItems(u) {
   if (fp && !/^n(o|\/a)?$/i.test(fp) && fp !== '0') {
     items.push({ key: 'fpFridge', label: 'F&P Integrated Fridge', isCurtain: false });
   }
-  if (hasUnitVariation(u)) items.push({ key: 'variation', label: 'Contract Variations Installed & Verified', isCurtain: false });
+  if (hasUnitVariation(u)) items.push({ key: 'variation', label: 'Variations Confirmed', isCurtain: false });
   if (hasUnitCurtains(u)) {
-    items.push({ key: 'curtains', label: 'Contracted Curtains Installed', sub: 'Separate Admin tracking — excluded from builder deficiencies & compliance blocking', isCurtain: true });
+    items.push({ key: 'curtains', label: 'Curtains Installed', isCurtain: true });
   }
   return items;
 }
@@ -193,17 +193,31 @@ function renderAdminUnit(unit) {
   defChip.textContent = `${defCnt} ${defCnt === 1 ? 'Deficiency' : 'Deficiencies'}`;
   defChip.className = 'def-count-chip' + (defCnt === 0 ? ' zero' : '');
 
-  document.getElementById('aPurpose').textContent = unit.purpose || '-';
+  const purpRaw = String(unit.purpose || '').trim().toUpperCase();
+  const purpText = purpRaw === 'PERS' ? 'Personal' : (purpRaw === 'INV' ? 'Investment' : (purpRaw === 'UKN' ? 'Unknown' : (unit.purpose || '-')));
+  document.getElementById('aPurpose').textContent = purpText;
   document.getElementById('aPrice').textContent = formatUnitPrice(unit);
   document.getElementById('aExchange').textContent = unit.exchangeDate || '-';
+
   const compVal = String(unit.compliance || '').trim().toUpperCase();
   const compEl = document.getElementById('aComplianceVal');
-  compEl.textContent = compVal === 'Y' ? 'Y — Compliant' : (compVal === 'N' ? 'N — Deficiencies' : 'Blank — Not Inspected');
+  compEl.textContent = compVal === 'Y' ? 'CONFIRMED' : (compVal === 'N' ? 'DEFICIENT' : 'Not Inspected');
   compEl.style.color = compVal === 'Y' ? 'var(--sold-fg)' : (compVal === 'N' ? 'var(--unsold-fg)' : 'var(--murcia-muted)');
+
   document.getElementById('aLastDate').textContent = unit.lastInspectionDate || 'Not inspected';
   document.getElementById('aLastBy').textContent = unit.lastInspectedBy || '-';
   document.getElementById('aAgent').textContent = unit.salesAgent || 'Unassigned';
-  document.getElementById('aBookingVal').textContent = unit.bookingDateTime || unit.bookingSlot || 'Not booked';
+
+  const compDate = String(unit.completedAt || unit.completedDateTime || '').trim();
+  const bookDate = String(unit.bookingDateTime || unit.bookingSlot || '').trim();
+  document.getElementById('aBookingVal').textContent = compDate ? `COMP ${compDate}` : (bookDate || 'Not Booked');
+
+  const mgrVal = String(unit.presettlementManager || unit.manager || '').trim();
+  document.getElementById('aManagerVal').textContent = mgrVal || 'Not Assisgned';
+
+  const valComp = String(unit.valuationCompleted || unit.valuationComp || '').trim();
+  const valBook = String(unit.valuationDate || unit.valuationBooking || '').trim();
+  document.getElementById('aValuationVal').textContent = valComp ? `COMP ${valComp}` : (valBook || 'Not Booked');
 
   const pWrap = document.getElementById('aPurchasersWrap');
   const purchasers = unit.purchasers || [];
@@ -211,7 +225,8 @@ function renderAdminUnit(unit) {
     ? '<div style="font-size:12px;color:var(--murcia-muted);margin-top:8px;">No purchaser recorded for this unit.</div>'
     : purchasers.map((p, i) => {
         const telClean = String(p.phone || '').replace(/[^\d+]/g, '');
-        return `<div class="purchaser-card"><div style="flex:1;min-width:160px;"><div class="p-name">${escapeHtml(p.name || ('Purchaser ' + (i + 1)))}</div>${p.email ? `<div class="p-email">${escapeHtml(p.email)}</div>` : ''}</div>${telClean ? `<a class="btn-call" href="tel:${telClean}">&#9742; Call ${escapeHtml(p.phone)}</a>` : ''}</div>`;
+        const emailClean = String(p.email || '').trim();
+        return `<div class="purchaser-card"><div style="flex:1;min-width:160px;"><div class="p-name">${escapeHtml(p.name || ('Purchaser ' + (i + 1)))}</div>${emailClean ? `<div class="p-email"><a class="purchaser-email-link" href="mailto:${encodeURIComponent(emailClean)}">${escapeHtml(emailClean)}</a></div>` : ''}</div>${telClean ? `<a class="btn-call" href="tel:${telClean}">${escapeHtml(p.phone)}</a>` : ''}</div>`;
       }).join('');
 
   const solLine = document.getElementById('aSolicitorLine');
