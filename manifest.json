@@ -1,7 +1,7 @@
 {
   "name": "Murcia Residences Portal",
   "short_name": "Murcia",
-  "description": "Murcia Residences — Cultivated Living & Pre-Settlement Inspection Portal",
+  "description": "Murcia Residences \u2014 Cultivated Living & Pre-Settlement Inspection Portal",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
