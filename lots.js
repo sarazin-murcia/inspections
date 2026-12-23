@@ -6,7 +6,7 @@ function levelSortKey(lvl) {
 }
 
 function formatLevelLabel(sortKey, rawLevel) {
-  if (sortKey === 0) return 'G';
+  if (sortKey === 0) return 'Ground';
   if (sortKey < 999) return `Level ${sortKey}`;
   return String(rawLevel || 'Level');
 }
@@ -61,13 +61,13 @@ function renderLotsPage() {
 
     const groups = new Map();
     [
-      { sortKey: 0, label: 'G', podiumSub: 'Ground Lobby & Retail' },
-      { sortKey: 1, label: 'Level 1', podiumSub: 'Podium Level 1' },
-      { sortKey: 2, label: 'Level 2', podiumSub: 'Podium & Resident Amenities' }
+      { sortKey: 0, label: 'Ground', podiumSub: 'Entry Lobby & Retail' },
+      { sortKey: 2, label: 'Level 2', podiumSub: 'Commercial & WFH' }
     ].forEach(base => groups.set(base.sortKey, { sortKey: base.sortKey, rawLevel: base.label, podiumSub: base.podiumSub, total: 0, ok: 0, bad: 0, none: 0 }));
 
     STATE.units.forEach(u => {
       const sk = levelSortKey(u.level);
+      if (sk === 1) return;
       if (!groups.has(sk)) groups.set(sk, { sortKey: sk, rawLevel: u.level, podiumSub: '', total: 0, ok: 0, bad: 0, none: 0 });
       const g = groups.get(sk);
       g.total++;
@@ -81,7 +81,7 @@ function renderLotsPage() {
     stackEl.innerHTML = sorted.map(g => {
       const lvlTitle = formatLevelLabel(g.sortKey, g.rawLevel);
       if (g.total === 0) {
-        return `<div class="level-tile podium-tier"><div><div class="level-name" style="color:var(--murcia-muted);">${escapeHtml(lvlTitle)}</div><div class="level-total">${escapeHtml(g.podiumSub || 'Non-Residential Level')}</div></div><span class="badge badge-pending">Podium / Base</span></div>`;
+        return `<div class="level-tile podium-tier"><div><div class="level-name" style="color:var(--murcia-muted);">${escapeHtml(lvlTitle)}</div><div class="level-total">${escapeHtml(g.podiumSub)}</div></div></div>`;
       }
       let taperCls = '';
       if (g.sortKey === 29) taperCls = 'tier-taper-5';
@@ -90,10 +90,9 @@ function renderLotsPage() {
       else if (g.sortKey >= 16 && g.sortKey <= 20) taperCls = 'tier-taper-2';
       else if (g.sortKey >= 13 && g.sortKey <= 15) taperCls = 'tier-taper-1';
 
-      const shortLvl = g.sortKey === 0 ? 'G' : (g.sortKey === 29 ? 'L29' : lvlTitle);
       return `
         <div class="level-tile ${taperCls}" onclick="openLevelUnits(${g.sortKey}, 'ALL')">
-          <div><div class="level-name">${escapeHtml(shortLvl)}</div><div class="level-total">${g.total} ${g.total === 1 ? 'Unit' : 'Units'}</div></div>
+          <div><div class="level-name">${escapeHtml(lvlTitle)}</div><div class="level-total">${g.total} ${g.total === 1 ? 'Unit' : 'Units'}</div></div>
           <div class="level-boxes" onclick="event.stopPropagation()">
             <button type="button" class="lvl-box lvl-box-ok" onclick="openLevelUnits(${g.sortKey}, 'COMPLIANT')">${g.ok}</button>
             <button type="button" class="lvl-box lvl-box-bad" onclick="openLevelUnits(${g.sortKey}, 'DEFECTS')">${g.bad}</button>

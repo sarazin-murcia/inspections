@@ -148,14 +148,8 @@ function renderAdminSummaryAnalytics() {
   html += mkBar('Contract Compliant (Y)', comp, total, '') + mkBar('Deficiencies (N)', defs, total, 'terracotta') + mkBar('Not Yet Inspected', pending, total, 'gold');
   html += '<div class="summary-sec-title">Schemes &amp; Inclusions</div>';
   html += mkBar('Clasico', clasico, total, 'gold') + mkBar('Terracotta', terracotta, total, 'terracotta') + mkBar('Cielo', cieloScheme, total, 'blue');
-  html += mkBar('Upgrade Packages', upg, total, '') + mkBar('Contract Variations', varCnt, total, 'gold') + mkBar('Curtains (Separate)', curtainsCnt, total, 'plum');
+  html += mkBar('Upgrade Packages', upg, total, '') + mkBar('Contract Variations', varCnt, total, 'gold') + mkBar('Curtains', curtainsCnt, total, 'plum');
   document.getElementById('summaryBars').innerHTML = html;
-
-  const noteEl = document.getElementById('summarySheetChartsNote');
-  if (STATE.summaryCharts && STATE.summaryCharts.length) {
-    noteEl.textContent = 'Synced Summary Data Tables views: ' + STATE.summaryCharts.join(' • ');
-    noteEl.classList.remove('hidden');
-  } else noteEl.classList.add('hidden');
 }
 
 function openAdminUnit(lot) {
@@ -178,7 +172,8 @@ function openAdminUnit(lot) {
 }
 
 function renderAdminUnit(unit) {
-  document.getElementById('adminEmptyState').classList.add('hidden');
+  const emptyEl = document.getElementById('adminEmptyState');
+  if (emptyEl) emptyEl.classList.add('hidden');
   document.getElementById('adminUnitContent').classList.remove('hidden');
   const lot = String(unit.lot);
   const soldMeta = getSoldBadgeMeta(unit);
@@ -271,7 +266,7 @@ function renderAdminChecklist(unit) {
   document.getElementById('aChecklistContainer').innerHTML = items.map(it => {
     const st = String(lotState[it.key] || '').toUpperCase();
     const rowCls = [it.isCurtain ? 'is-curtain-row' : '', st === 'Y' ? 'state-yes' : (st === 'N' ? 'state-no' : '')].filter(Boolean).join(' ');
-    return `<div class="admin-chk-item ${rowCls}" id="chkRow_${it.key}"><div class="chk-label">${escapeHtml(it.label)}${it.sub ? `<span class="chk-sub">${escapeHtml(it.sub)}</span>` : ''}</div><div class="yn-toggle"><button type="button" class="${st === 'Y' ? 'sel-yes' : ''}" onclick="setChecklistAnswer('${it.key}','Y')">YES</button><button type="button" class="${st === 'N' ? 'sel-no' : ''}" onclick="setChecklistAnswer('${it.key}','N')">NO</button></div></div>`;
+    return `<div class="admin-chk-item ${rowCls}" id="chkRow_${it.key}"><div class="chk-label">${escapeHtml(it.label)}</div><div class="yn-toggle"><button type="button" class="${st === 'Y' ? 'sel-yes' : ''}" onclick="setChecklistAnswer('${it.key}','Y')">YES</button><button type="button" class="${st === 'N' ? 'sel-no' : ''}" onclick="setChecklistAnswer('${it.key}','N')">NO</button></div></div>`;
   }).join('');
 }
 
@@ -327,7 +322,7 @@ function applyComplianceSyncToUnit(lot, syncRes) {
   if (STATE.currentUnit && String(STATE.currentUnit.lot) === String(lot)) {
     const compVal = String(unit.compliance || '').trim().toUpperCase();
     const compEl = document.getElementById('aComplianceVal');
-    compEl.textContent = compVal === 'Y' ? 'Y — Compliant' : (compVal === 'N' ? 'N — Deficiencies' : 'Blank — Not Inspected');
+    compEl.textContent = compVal === 'Y' ? 'CONFIRMED' : (compVal === 'N' ? 'DEFICIENT' : 'Not Inspected');
     compEl.style.color = compVal === 'Y' ? 'var(--sold-fg)' : (compVal === 'N' ? 'var(--unsold-fg)' : 'var(--murcia-muted)');
     document.getElementById('aLastDate').textContent = unit.lastInspectionDate || 'Not inspected';
     document.getElementById('aLastBy').textContent = unit.lastInspectedBy || '-';

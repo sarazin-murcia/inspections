@@ -1,15 +1,15 @@
-const APP_VERSION = 'v4.1.3';
+const APP_VERSION = 'v4.1.4';
 const CACHE_NAME = 'murcia-portal-' + APP_VERSION;
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=4.1.3',
-  './app.js?v=4.1.3',
-  './lots.js?v=4.1.3',
-  './admin.js?v=4.1.3',
-  './book.js?v=4.1.3',
-  './inspect.js?v=4.1.3',
+  './styles.css?v=4.1.4',
+  './app.js?v=4.1.4',
+  './lots.js?v=4.1.4',
+  './admin.js?v=4.1.4',
+  './book.js?v=4.1.4',
+  './inspect.js?v=4.1.4',
   './manifest.json',
   './murcia-icon-small.png?v=5'
 ];
